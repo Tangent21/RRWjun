@@ -21,8 +21,11 @@ course.
 
 ``` r
 # install.packages("remotes")
-remotes::install_github("Tangent21/RRWjun")
+remotes::install_github("Tangent21/RRWjun", build_vignettes = TRUE)
 ```
+
+`build_vignettes = TRUE` also installs the tutorial (see [Learn
+more](#learn-more)).
 
 ## Functions
 
@@ -115,6 +118,19 @@ plot_index(idx, "ndvi")
 terra::writeRaster(idx, "my_indices.tif")
 ```
 
+## Learn more
+
+For a step-by-step tutorial (reading the image, comparing colour
+composites, mapping every index, reading the histograms and making a
+simple land-cover map), see the vignette:
+
+``` r
+vignette("RRWjun")
+```
+
+You can also read the source on GitHub:
+[vignettes/RRWjun.Rmd](https://github.com/Tangent21/RRWjun/blob/master/vignettes/RRWjun.Rmd).
+
 ## Folder structure
 
     RRWjun/
@@ -141,4 +157,4 @@ terra::writeRaster(idx, "my_indices.tif")
 
 ## Acknowledgement
 
-This package was developed with the help of AI tools (Claude Code).
+This package was developed with the help of AI tools.

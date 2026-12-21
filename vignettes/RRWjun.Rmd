@@ -22,8 +22,8 @@ library(RRWjun)
 ## 1. The image
 
 The example is a cloud-free median composite of Sentinel-2 Level-2A images
-from July 2026 over McMaster University and Cootes Paradise, Hamilton,
-Ontario. It has 10 bands at about 10 m resolution.
+from July 2026 over McMaster University, Hamilton, Ontario. 
+It has 10 bands at about 10 m resolution.
 
 ```{r read}
 s2 <- read_s2(s2_example())
@@ -101,10 +101,7 @@ terra::plot(cover, col = c("#2c7fb8", "#31a354", "#de2d26", "#d9d9d9"),
 terra::freq(cover)
 ```
 
-The thresholds are crude. The grey patches inside Cootes Paradise are
-shallow water mixed with floating plants and mud, and a few dark roofs and
-shadows in the city end up as "Water". A real classification would use
-training data.
+The thresholds are crude. A real classification would use training data.
 
 ## 6. Saving results
 
