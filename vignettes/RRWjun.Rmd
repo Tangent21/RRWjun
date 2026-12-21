@@ -1,6 +1,8 @@
 ---
 title: "Mapping spectral indices with RRWjun"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette: default
+  rmarkdown::github_document: default
 vignette: >
   %\VignetteIndexEntry{Mapping spectral indices with RRWjun}
   %\VignetteEngine{knitr::rmarkdown}
@@ -8,7 +10,7 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dpi = 72,
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dpi = 96,
                       fig.width = 7, fig.height = 4)
 ```
 

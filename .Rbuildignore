@@ -7,3 +7,6 @@
 ^\.Rhistory$
 ^doc$
 ^Meta$
+^vignettes/RRWjun\.md$
+^vignettes/RRWjun_files$
+^README\.html$

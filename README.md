@@ -128,8 +128,8 @@ simple land-cover map), see the vignette:
 vignette("RRWjun")
 ```
 
-You can also read the source on GitHub:
-[vignettes/RRWjun.Rmd](https://github.com/Tangent21/RRWjun/blob/master/vignettes/RRWjun.Rmd).
+or read it online, with all code output and figures:
+[vignettes/RRWjun.md](vignettes/RRWjun.md).
 
 ## Folder structure
 
@@ -153,7 +153,9 @@ You can also read the source on GitHub:
     │   └── figures/         plots used in this README
     ├── tests/testthat/      unit tests for indices, reading and plotting
     └── vignettes/
-        └── RRWjun.Rmd       full worked example, including a simple land-cover map
+        ├── RRWjun.Rmd       full worked example, including a simple land-cover map
+        ├── RRWjun.md        readable version for GitHub (knit to github_document)
+        └── RRWjun_files/    plots used in RRWjun.md
 
 ## Acknowledgement
 
