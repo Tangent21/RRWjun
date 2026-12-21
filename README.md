@@ -7,32 +7,17 @@
 
 <!-- badges: end -->
 
-This package is for practicing how to creat R
-packages([Reproducible-Research-WorkflowPublic](https://github.com/paezha/Reproducible-Research-Workflow)).
-The goal of RRWjun is to provide functions to calculate commonly used
-remote sensing indices from spectral band values.
+RRWjun computes common remote sensing spectral indices (NDVI, EVI, SAVI,
+NDWI, NDMI, NDBI, NBR) and maps them. It works on plain numbers, data
+frames and [terra](https://rspatial.github.io/terra/) rasters, and ships
+with a Sentinel-2 image of McMaster University, Hamilton, Ontario.
 
-**NDVI** (Normalized Difference Vegetation Index)
-
-$$
-\mathrm{NDVI} = \frac{NIR - Red}{NIR + Red}
-$$
-
-**EVI** (Enhanced Vegetation Index)
-
-$$
-\mathrm{EVI} = 2.5 \times \frac{NIR - Red}{NIR + 6 \times Red - 7.5 \times Blue + 1}
-$$
-
-**NDWI** (Normalized Difference Water Index)
-
-$$
-\mathrm{NDWI} = \frac{Green - NIR}{Green + NIR}
-$$
+The package was written while learning to build R packages in the
+[Reproducible Research
+Workflow](https://github.com/paezha/Reproducible-Research-Workflow)
+course.
 
 ## Installation
-
-Install the development version from GitHub:
 
 ``` r
 # install.packages("remotes")
@@ -41,64 +26,119 @@ remotes::install_github("Tangent21/RRWjun")
 
 ## Functions
 
-| Function | Description                              |
-|----------|------------------------------------------|
-| `ndvi()` | Compute NDVI from NIR and red bands      |
-| `evi()`  | Compute EVI from NIR, red and blue bands |
-| `ndwi()` | Compute NDWI from green and NIR bands    |
+| Task | Functions |
+|----|----|
+| Read data | `read_s2()`, `s2_example()` |
+| Compute indices | `ndvi()`, `evi()`, `savi()`, `ndwi()`, `ndmi()`, `ndbi()`, `nbr()`, `calc_indices()` |
+| Show results | `plot_rgb()`, `plot_index()`, `plot_indices()`, `plot_index_hist()`, `index_summary()` |
 
-## Example data
+| Index | Formula | Highlights |
+|----|----|----|
+| NDVI | (NIR − Red) / (NIR + Red) | vegetation |
+| EVI | 2.5 (NIR − Red) / (NIR + 6 Red − 7.5 Blue + 1) | dense vegetation |
+| SAVI | 1.5 (NIR − Red) / (NIR + Red + 0.5) | vegetation on bright soil |
+| NDWI | (Green − NIR) / (Green + NIR) | open water |
+| NDMI | (NIR − SWIR1) / (NIR + SWIR1) | vegetation moisture |
+| NDBI | (SWIR1 − NIR) / (SWIR1 + NIR) | built-up areas |
+| NBR | (NIR − SWIR2) / (NIR + SWIR2) | burned areas |
 
-The package includes `spectral_example`, a data set of 10 samples. Each
-row is one sample and each column is a band (reflectance, 0-1).
+## Example: a Sentinel-2 image
+
+Read the example image. `read_s2()` renames the bands (`B4` → `red`,
+`B8` → `nir`, …) and converts values to 0-1 reflectance.
 
 ``` r
 library(RRWjun)
 
-data(spectral_example)
-head(spectral_example)
-#>   Sample_ID Blue Green  Red NIR
-#> 1         1 0.10  0.25 0.20 0.6
-#> 2         2 0.08  0.30 0.15 0.7
-#> 3         3 0.12  0.20 0.25 0.5
+s2 <- read_s2(s2_example())
+s2
+#> class       : SpatRaster
+#> size        : 372, 542, 10  (nrow, ncol, nlyr)
+#> resolution  : 8.983153e-05, 8.983153e-05  (x, y)
+#> extent      : -79.93829, -79.8896, 43.24921, 43.28263  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (EPSG:4326)
+#> source(s)   : memory
+#> varname     : s2_mcmaster_july2026
+#> names       :   blue,  green,    red,    re1,    re2,    re3, ...
+#> min values  : 0.0053, 0.0144, 0.0058, 0.0187, 0.0103, 0.0117, ...
+#> max values  : 0.9604, 0.9673, 1.0068, 0.8048, 0.7739, 0.7183, ...
 ```
+
+Look at the scene in true and false colour (vegetation is red in false
+colour):
 
 ``` r
-ndvi(spectral_example$NIR, spectral_example$Red)
-#> [1] 0.5000000 0.6470588 0.3333333
-evi(spectral_example$NIR, spectral_example$Red, spectral_example$Blue)
-#> [1] 0.4878049 0.6875000 0.2976190
-ndwi(spectral_example$Green, spectral_example$NIR)
-#> [1] -0.4117647 -0.4000000 -0.4285714
+par(mfrow = c(1, 2))
+plot_rgb(s2, "true")
+plot_rgb(s2, "false")
 ```
 
-Add the results as new columns:
+<img src="man/figures/README-rgb-1.png" alt="" width="100%" />
+
+Compute indices and map them:
 
 ``` r
-spectral_example$ndvi <- ndvi(spectral_example$NIR, spectral_example$Red)
-spectral_example$ndwi <- ndwi(spectral_example$Green, spectral_example$NIR)
-head(spectral_example)
-#>   Sample_ID Blue Green  Red NIR      ndvi       ndwi
-#> 1         1 0.10  0.25 0.20 0.6 0.5000000 -0.4117647
-#> 2         2 0.08  0.30 0.15 0.7 0.6470588 -0.4000000
-#> 3         3 0.12  0.20 0.25 0.5 0.3333333 -0.4285714
+idx <- calc_indices(s2, c("ndvi", "evi", "ndwi", "ndmi", "ndbi", "nbr"))
+plot_indices(idx)
 ```
 
-## Read your own Excel file
+<img src="man/figures/README-indices-1.png" alt="" width="100%" />
 
-Your file should have one row per sample and one column per band:
+Summaries and histograms:
 
 ``` r
-df <- read_spectral_data("my_samples.xlsx")
-df$ndvi <- ndvi(df$NIR, df$Red)
+index_summary(idx, c("ndvi", "ndwi", "ndbi"))
+#>   index       mean        sd        min     median       max      n
+#> 1  ndvi  0.5781512 0.3143402 -0.5107914  0.6761240 0.9661724 201624
+#> 2  ndwi -0.5207804 0.2810354 -0.9106977 -0.6173318 0.6482442 201624
+#> 3  ndbi -0.2496392 0.2022294 -0.8786967 -0.2750263 0.5674891 201624
+plot_index_hist(idx, c("ndvi", "ndwi", "ndbi"))
 ```
 
-## Plot
+<img src="man/figures/README-summary-1.png" alt="" width="100%" />
+
+## Example: single values
+
+The index functions also take plain numbers:
 
 ``` r
-plot(spectral_example$ndvi, spectral_example$ndwi,
-     xlab = "NDVI", ylab = "NDWI", pch = 19,
-     main = "NDVI vs NDWI for example samples")
+ndvi(nir = 0.8, red = 0.2)
+#> [1] 0.6
 ```
 
-<img src="man/figures/README-plot-1.png" alt="" width="100%" />
+## Your own data
+
+``` r
+s2 <- read_s2("my_sentinel2.tif")   # bands named B2, B3, ... or set `bands =`
+idx <- calc_indices(s2)
+plot_index(idx, "ndvi")
+terra::writeRaster(idx, "my_indices.tif")
+```
+
+## Folder structure
+
+    RRWjun/
+    ├── DESCRIPTION          package metadata and dependencies (terra)
+    ├── NAMESPACE            exported functions (generated by roxygen2)
+    ├── LICENSE, LICENSE.md  MIT licence
+    ├── README.Rmd           source of this README; knit to make README.md
+    ├── R/
+    │   ├── indices.R        ndvi(), evi(), savi(), ndwi(), ndmi(), ndbi(), nbr()
+    │   ├── read.R           read_s2(), s2_example(), calc_indices()
+    │   ├── plot.R           plot_rgb(), plot_index(), plot_indices(),
+    │   │                    plot_index_hist(), index_summary(), index_palette()
+    │   └── RRWjun-package.R package-level help page
+    ├── inst/extdata/
+    │   └── s2_mcmaster_july2026.tif   example Sentinel-2 image shipped with the package
+    ├── data-raw/            not included in the built package
+    │   ├── S2_July_Median_2026_Mcmaster.tif   original image exported from Earth Engine
+    │   └── s2_example.R     script that writes the compressed example image
+    ├── man/                 help pages (generated by roxygen2)
+    │   └── figures/         plots used in this README
+    ├── tests/testthat/      unit tests for indices, reading and plotting
+    └── vignettes/
+        └── RRWjun.Rmd       full worked example, including a simple land-cover map
+
+## Acknowledgement
+
+This package was developed with the help of AI tools (Claude Code).

@@ -1,23 +1,30 @@
 Package: RRWjun
-Title: A Package for Calculating Remote Sensing Indices
-Version: 0.0.0.9000
+Title: Calculate and Map Remote Sensing Spectral Indices
+Version: 0.1.0
 Authors@R: 
-    person("Jun", "Tan", , 
-            email= "tan17@mcmaster.ca", 
-            role = c("aut", "cre"))
-Description: This is a simple package for calculating remote sensing indices.
+    person("Jun", "Tan", , "tan17@mcmaster.ca", role = c("aut", "cre"))
+Description: Computes common spectral indices (NDVI, EVI, SAVI, NDWI, NDMI,
+    NDBI, NBR) from surface reflectance stored as numeric vectors, data
+    frames or 'terra' rasters. Reads Sentinel-2 images with friendly band
+    names and maps the results as index maps, colour composites and
+    histograms. Includes a Sentinel-2 example image of McMaster University,
+    Hamilton, Ontario.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/Tangent21/RRWjun
 BugReports: https://github.com/Tangent21/RRWjun/issues
 Config/roxygen2/version: 8.1.1
+Depends: 
+    R (>= 3.5)
+Imports:
+    graphics,
+    grDevices,
+    stats,
+    terra (>= 1.7-0)
 Suggests: 
     knitr,
     rmarkdown,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
-Depends: 
-    R (>= 3.5)
-LazyData: true
 VignetteBuilder: knitr

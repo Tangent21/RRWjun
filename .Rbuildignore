@@ -3,3 +3,7 @@
 ^README\.Rmd$
 ^LICENSE\.md$
 ^data-raw$
+^\.DS_Store$
+^\.Rhistory$
+^doc$
+^Meta$
