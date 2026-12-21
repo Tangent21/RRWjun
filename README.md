@@ -14,8 +14,8 @@ with a Sentinel-2 image of McMaster University, Hamilton, Ontario.
 
 The package was written while learning to build R packages in the
 [Reproducible Research
-Workflow](https://github.com/paezha/Reproducible-Research-Workflow)
-course.
+Workflow](https://github.com/paezha/Reproducible-Research-Workflow) ,
+and was completed as **the final deliverable** for the course.
 
 ## Installation
 
@@ -154,7 +154,7 @@ or read it online, with all code output and figures:
     ├── tests/testthat/      unit tests for indices, reading and plotting
     └── vignettes/
         ├── RRWjun.Rmd       full worked example, including a simple land-cover map
-        ├── RRWjun.md        readable version for GitHub (knit to github_document)
+        ├── RRWjun.md        readable version for GitHub
         └── RRWjun_files/    plots used in RRWjun.md
 
 ## Acknowledgement

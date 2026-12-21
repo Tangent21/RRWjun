@@ -26,7 +26,7 @@ Sentinel-2 image of McMaster University, Hamilton, Ontario.
 
 The package was written while learning to build R packages in the
 [Reproducible Research Workflow](https://github.com/paezha/Reproducible-Research-Workflow)
-course, and was completed as the final diliverable.
+, and was completed as **the final deliverable** for the course.
 
 ## Installation
 
