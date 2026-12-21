@@ -4,9 +4,12 @@
 \name{RRWjun-package}
 \alias{RRWjun}
 \alias{RRWjun-package}
-\title{RRWjun: What the Package Does (One Line, Title Case)}
+\title{RRWjun: calculate and map remote sensing spectral indices}
 \description{
-A package of calculating remote sensing indices.
+Start with \code{\link[=read_s2]{read_s2()}} and \code{\link[=s2_example]{s2_example()}} to load an image, compute
+indices with \code{\link[=calc_indices]{calc_indices()}} (or \code{\link[=ndvi]{ndvi()}}, \code{\link[=evi]{evi()}}, ...), and map them
+with \code{\link[=plot_index]{plot_index()}}, \code{\link[=plot_indices]{plot_indices()}}, \code{\link[=plot_rgb]{plot_rgb()}} and
+\code{\link[=plot_index_hist]{plot_index_hist()}}.
 }
 \seealso{
 Useful links:

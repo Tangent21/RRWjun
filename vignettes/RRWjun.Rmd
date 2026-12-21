@@ -1,0 +1,113 @@
+---
+title: "Mapping spectral indices with RRWjun"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Mapping spectral indices with RRWjun}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dpi = 72,
+                      fig.width = 7, fig.height = 4)
+```
+
+This vignette walks through a full workflow: read a Sentinel-2 image,
+compute indices, map them and compare land cover.
+
+```{r setup}
+library(RRWjun)
+```
+
+## 1. The image
+
+The example is a cloud-free median composite of Sentinel-2 Level-2A images
+from July 2026 over McMaster University and Cootes Paradise, Hamilton,
+Ontario. It has 10 bands at about 10 m resolution.
+
+```{r read}
+s2 <- read_s2(s2_example())
+names(s2)
+```
+
+`read_s2()` multiplied the stored values by `1e-4`, so they are reflectance:
+
+```{r range}
+terra::global(s2[[c("red", "nir")]], range, na.rm = TRUE)
+```
+
+Three colour composites show different features:
+
+```{r rgb, fig.height = 3}
+par(mfrow = c(1, 3))
+plot_rgb(s2, "true")
+plot_rgb(s2, "false")
+plot_rgb(s2, "swir")
+```
+
+## 2. One index at a time
+
+Each index function takes bands. With rasters the result is a raster:
+
+```{r ndvi}
+v <- ndvi(s2$nir, s2$red)
+plot_index(v, main = "NDVI, July 2026")
+```
+
+The colour scale is always -1 to 1, so maps of different images can be
+compared directly.
+
+## 3. Many indices at once
+
+`calc_indices()` finds the bands by name. Without `indices` it computes
+every index the image allows.
+
+```{r calc, fig.height = 6}
+idx <- calc_indices(s2)
+names(idx)
+plot_indices(idx)
+```
+
+What the maps show:
+
+* **NDVI, EVI, SAVI** are high over the forest north of campus and low over
+  roofs, roads and the marsh.
+* **NDWI** and **NDMI** pick out Cootes Paradise, the wetland in the north.
+* **NDBI** is highest on campus buildings and parking lots.
+
+## 4. Distributions
+
+```{r hist, fig.height = 3}
+plot_index_hist(idx, c("ndvi", "ndwi", "ndbi"))
+index_summary(idx)
+```
+
+NDVI has two peaks: one near 0.85 (trees and grass) and a broad one near
+0.3 (mixed urban pixels).
+
+## 5. A simple classification
+
+Thresholds on two indices give a quick land-cover map.
+
+```{r classify, fig.height = 4}
+cover <- terra::ifel(idx$ndwi > 0, 1,
+         terra::ifel(idx$ndvi > 0.5, 2,
+         terra::ifel(idx$ndbi > -0.1, 3, 4)))
+levels(cover) <- data.frame(
+  id = 1:4, cover = c("Water", "Vegetation", "Built-up", "Other")
+)
+terra::plot(cover, col = c("#2c7fb8", "#31a354", "#de2d26", "#d9d9d9"),
+            axes = FALSE, main = "Land cover from index thresholds")
+terra::freq(cover)
+```
+
+The thresholds are crude. The grey patches inside Cootes Paradise are
+shallow water mixed with floating plants and mud, and a few dark roofs and
+shadows in the city end up as "Water". A real classification would use
+training data.
+
+## 6. Saving results
+
+```r
+terra::writeRaster(idx, "mcmaster_indices.tif")
+```
